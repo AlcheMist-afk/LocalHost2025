@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables (tweak if needed) */
+:root{
+  --primary: #2563EB; /* blue */
+  --card-bg: #ffffff;
+  --page-bg: #F8FAFC; /* very light slate */
+  --muted: #6B7280;
+}
+
+/* Page background: subtle diagonal noise + radial highlight */
+body {
+  background-color: var(--page-bg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* subtle spotlight behind the card */
+.bg-spotlight {
+  position: relative;
+}
+.bg-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -20% -40%;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.00) 28%),
+    radial-gradient(circle at 80% 80%, rgba(99,102,241,0.03) 0%, rgba(99,102,241,0) 30%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Soft glass-like card */
+.card-glass {
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+  border: 1px solid rgba(15,23,42,0.03);
+}
+
+/* Avatar icon circle with subtle gradient */
+.avatar-grad {
+  background: linear-gradient(180deg, rgba(37,99,235,1) 0%, rgba(79,70,229,1) 100%);
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* Dropdown list shadow + rounded */
+.select-dropdown {
+  box-shadow: 0 8px 22px rgba(15,23,42,0.08);
+  border-radius: 10px;
+}
+
+/* chosen item style (in dropdown) */
+.dropdown-item-selected {
+  background-color: rgba(37,99,235,0.10);
+  color: var(--primary);
+}
+
+/* small helper for subtle input background */
+.input-soft {
+  background-color: #F8FAFC; /* or use white with border */
+}
+
+/* smaller text color */
+.text-muted { color: var(--muted); }

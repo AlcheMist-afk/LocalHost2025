@@ -1,0 +1,133 @@
+/* src/styles/auth.css - SOC theme + switching animation */
+
+.auth-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 10% 10%, rgba(26,40,60,0.35), rgba(1,6,12,0.95) 60%);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: #e6eefb;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 820px;
+  max-width: calc(100% - 48px);
+  border-radius: 14px;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(14,26,36,0.78), rgba(6,12,20,0.9));
+  box-shadow: 0 18px 70px rgba(0,0,0,0.6);
+  border: 1px solid rgba(120,140,160,0.06);
+  display: flex;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-header {
+  position: absolute;
+  left: 28px;
+  top: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 30;
+  pointer-events: none;
+}
+.auth-star {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(200,215,235,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(220,235,255,0.95);
+  font-weight: 700;
+}
+.auth-title { font-size: 14px; color: rgba(220,235,255,0.95); font-weight: 600; }
+.auth-sub { font-size: 12px; color: rgba(170,185,200,0.9); }
+
+.panels {
+  width: 100%;
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+  padding-left: 140px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.panel {
+  width: 440px;
+  padding: 10px 28px 36px 0;
+  box-sizing: border-box;
+  transform-origin: center left;
+  opacity: 0;
+  transform: translateX(30px) scale(0.98);
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 420ms ease;
+  pointer-events: none;
+}
+
+.panel.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+
+.auth-card.to-signup .panel-signin { transform: translateX(-40px) scale(0.96); opacity: 0.0; pointer-events: none; }
+.auth-card.to-signup .panel-signup { transform: translateX(0) scale(1); opacity: 1; pointer-events: auto; }
+
+.auth-card.to-signin .panel-signup { transform: translateX(40px) scale(0.96); opacity: 0.0; pointer-events: none; }
+.auth-card.to-signin .panel-signin { transform: translateX(0) scale(1); opacity: 1; pointer-events: auto; }
+
+.panel-title { font-size: 36px; margin: 12px 0 18px; color: #e9f1fb; font-weight: 600; text-align: left; }
+
+.panel-form { display: block; }
+.label { display: block; font-size: 14px; color: rgba(200,215,235,0.9); margin-top: 12px; margin-bottom: 8px; }
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(24,36,48,0.45);
+  border: 1px solid rgba(180,200,220,0.12);
+  color: #e6eefb;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.input::placeholder { color: rgba(170,185,200,0.55); }
+
+.role-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; margin-bottom: 6px; }
+.radio { display: inline-flex; align-items: center; gap: 8px; color: rgba(220,235,255,0.95); cursor: pointer; }
+.radio input[type="radio"] { width: 18px; height: 18px; accent-color: #2f7dff; }
+
+.primary-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(180deg, #2c7bff, #1f66ff);
+  box-shadow: 0 10px 32px rgba(33,100,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+
+.panel-switch { margin-top: 12px; color: #b9c4d7; }
+.link-btn { background: none; border: none; color: #84b8ff; font-weight: 600; cursor: pointer; padding: 4px 6px; }
+
+@media (max-width: 920px) {
+  .auth-card { width: 100%; padding: 20px; }
+  .panels { padding-left: 12px; gap: 10px; flex-direction: column; }
+  .panel { width: 100%; padding: 8px 12px 28px; transform: none !important; opacity: 1 !important; pointer-events: auto; transition: none; }
+  .auth-card.to-signup .panel-signin,
+  .auth-card.to-signin .panel-signup { transform: none; opacity: 1; }
+}

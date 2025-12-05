@@ -1,0 +1,145 @@
+/* src/styles/signin.css */
+
+/* Page background - dark vignette */
+.soc-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 10% 10%, rgba(26,40,60,0.35), rgba(1,6,12,0.95) 60%);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #e6eefb;
+}
+
+/* Card container */
+.soc-card {
+  width: 420px;
+  padding: 36px 36px 28px;
+  background: linear-gradient(180deg, rgba(14,26,36,0.74), rgba(6,12,20,0.86));
+  border-radius: 16px;
+  border: 1px solid rgba(120,140,160,0.07);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Header */
+.soc-card-header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.soc-star {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(200,215,235,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(220,235,255,0.95);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.soc-title {
+  font-size: 14px;
+  color: rgba(220,235,255,0.95);
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+.soc-sub {
+  font-size: 12px;
+  color: rgba(170,185,200,0.9);
+}
+
+/* Sign in title */
+.soc-signin-title {
+  text-align: left;
+  font-size: 36px;
+  margin: 6px 0 22px;
+  color: #e9f1fb;
+  font-weight: 600;
+}
+
+/* Form */
+.soc-form {
+  display: block;
+}
+
+.soc-label {
+  display: block;
+  font-size: 14px;
+  color: rgba(200,215,235,0.9);
+  margin-top: 6px;
+  margin-bottom: 8px;
+}
+
+/* Inputs */
+.soc-input {
+  width: 100%;
+  padding: 14px 14px;
+  border-radius: 10px;
+  background: rgba(24,36,48,0.45);
+  border: 1px solid rgba(180,200,220,0.12);
+  color: #e6eefb;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.soc-input::placeholder {
+  color: rgba(170,185,200,0.6);
+}
+
+/* Role row */
+.soc-role-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0 6px;
+}
+
+.soc-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: rgba(220,235,255,0.95);
+  font-size: 15px;
+}
+
+.soc-radio input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2f7dff; /* modern browsers */
+}
+
+/* Button */
+.soc-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(180deg, #2c7bff, #1f66ff);
+  box-shadow: 0 8px 20px rgba(35,95,255,0.18), inset 0 -2px 0 rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+
+/* Footer link */
+.soc-footer-link {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.soc-footer-link a {
+  color: rgba(180,210,255,0.95);
+  text-decoration: none;
+  font-size: 15px;
+}
